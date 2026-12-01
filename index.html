@@ -13,6 +13,10 @@
             font-family: 'Arial', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #0b0b0b;
             color: #ffffff;
@@ -117,6 +121,7 @@
             padding: 30px;
             margin-bottom: 50px;
             text-align: center;
+            scroll-margin-top: 25px;
         }
 
         .channels-dropdown.active {
@@ -197,6 +202,7 @@
             background-color: #121212;
             padding: 40px;
             border-radius: 10px;
+            scroll-margin-top: 25px;
         }
 
         .info-panel.active {
@@ -239,115 +245,4 @@
         /* Mobil nézet */
         @media (max-width: 768px) {
             .welcome-section { grid-template-columns: 1fr; text-align: center; }
-            .button-grid { grid-template-columns: 1fr; }
-            header h1 { font-size: 2.2rem; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Fejléc a vállalati logóval -->
-    <header>
-        <div class="container header-content">
-            <div>
-                <h1>Hungary Media<br>Group</h1>
-            </div>
-            <div class="company-logo">
-                <img src="média válalat logo.jpg" alt="Hungary Media Group Logó">
-            </div>
-        </div>
-    </header>
-
-    <!-- Fő tartalom -->
-    <main class="container">
-        <section class="welcome-section">
-            <div class="welcome-text">
-                Üdvözöljük a Hungary Media Group weboldalán!
-            </div>
-            <!-- Színes gombok -->
-            <div class="button-grid">
-                <button type="button" class="nav-btn btn-green" onclick="toggleSection('channelsBox')">Csatornák</button>
-                <button type="button" class="nav-btn btn-cyan" onclick="toggleSection('scheduleBox')">Műsorújság</button>
-                <button type="button" class="nav-btn btn-purple" onclick="toggleSection('newsBox')">Hírek</button>
-                <button type="button" class="nav-btn btn-orange" onclick="toggleSection('aboutBox')">Rólunk</button>
-            </div>
-        </section>
-
-        <!-- Csatornák panel -->
-        <section id="channelsBox" class="channels-dropdown">
-            <h3>Csatornáink</h3>
-            <p class="channels-hint">(Kattints egy logóra a leírás megjelenítéséhez)</p>
-            <div class="channel-list">
-                <div class="channel-item">
-                    <img src="H1.jpg" alt="H1" onclick="toggleText(this)">
-                    <div class="channel-desc">H1 – Képújság</div>
-                </div>
-                <div class="channel-item">
-                    <img src="H2.jpg" alt="H2" onclick="toggleText(this)">
-                    <div class="channel-desc">H2 – Főcsatorna</div>
-                </div>
-                <div class="channel-item">
-                    <img src="H2+.jpg" alt="H2+" onclick="toggleText(this)">
-                    <div class="channel-desc">H2+ – Sorozat / Ismétlések</div>
-                </div>
-                <div class="channel-item">
-                    <img src="H3 FILM.jpg" alt="H3 Film" onclick="toggleText(this)">
-                    <div class="channel-desc">H3 Film – Film csatorna</div>
-                </div>
-                <div class="channel-item">
-                    <img src="H4 SPORT.jpg" alt="H4 Sport" onclick="toggleText(this)">
-                    <div class="channel-desc">H4 Sport – Sport csatorna</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Műsorújság panel -->
-        <section id="scheduleBox" class="info-panel panel-cyan">
-            <h2>Műsorújság</h2>
-            <p>Hamarosan elérhető....</p>
-        </section>
-
-        <!-- Hírek panel -->
-        <section id="newsBox" class="info-panel panel-purple">
-            <h2>Hírek</h2>
-            <p>Itt találod a legfrissebb információt a csatornáról és mindenről.</p>
-        </section>
-
-        <!-- Rólunk panel -->
-        <section id="aboutBox" class="info-panel panel-orange">
-            <h2>MI A HUNGARY MEDIA GROUP?</h2>
-            <p>
-                Célunk egy modern média-közösség kialakítása. Ezen az oldalon megtalálod a legfrissebb fiktív és valós műsorújságokat, csatornáink leírásait és a médiacsoport legfrissebb híreit.
-            </p>
-        </section>
-    </main>
-
-    <!-- Lábléc -->
-    <footer>
-        <p>HMG | 2026 - Minden jog fenntartva!</p>
-    </footer>
-
-    <!-- JavaScript a panelek és a képleírások nyitásához -->
-    <script>
-        function toggleSection(sectionId) {
-            const target = document.getElementById(sectionId);
-            const isAlreadyOpen = target.classList.contains('active');
-
-            const allPanels = ['channelsBox', 'scheduleBox', 'newsBox', 'aboutBox'];
-            allPanels.forEach(id => {
-                document.getElementById(id).classList.remove('active');
-            });
-
-            if (!isAlreadyOpen) {
-                target.classList.add('active');
-            }
-        }
-
-        function toggleText(clickedImage) {
-            const textBox = clickedImage.nextElementSibling;
-            textBox.classList.toggle('show');
-        }
-    </script>
-
-</body>
-</html>
+            .button-grid { grid-template-columns:
